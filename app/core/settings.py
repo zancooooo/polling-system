@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+import redis.asyncio as redis
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -73,6 +75,13 @@ DATABASES = {
         "PORT": os.getenv("DB_PORT"),
     }
 }
+
+REDIS_CLIENT = redis.Redis(
+    host=os.getenv("REDIS_HOST", "redis"),
+    port=int(os.getenv("REDIS_PORT", 6379)),
+    db=int(os.getenv("REDIS_DB", 0)),
+    decode_responses=os.getenv("REDIS_DECODE_RESPONSES", "True") == "True",
+)
 
 
 # Password validation
